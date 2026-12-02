@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GeoJSON Tutorial</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        #mapid {
+            height: 600px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>GeoJSON with Leaflet</h1>
+
+    <!-- Map container -->
+    <div id="mapid"></div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+
+        // Create the map
+        var map = L.map('mapid').setView([39.75621, -104.99404], 13);
+
+        // Add OpenStreetMap basemap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Create a GeoJSON point
+        var myPoint = {
+            "type": "Feature",
+            "properties": {
+                "name": "Coors Field",
+                "amenity": "Baseball Stadium"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [-104.99404, 39.75621]
+            }
+        };
+
+        // Create a GeoJSON line
+        var myLine = {
+            "type": "Feature",
+            "properties": {
+                "name": "Sample Line"
+            },
+            "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                    [-104.99, 39.75],
+                    [-104.98, 39.76],
+                    [-104.97, 39.77]
+                ]
+            }
+        };
+
+        // Create a GeoJSON polygon
+        var myPolygon = {
+            "type": "Feature",
+            "properties": {
+                "name": "Sample Polygon"
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[
+                    [-105.01, 39.75],
+                    [-104.99, 39.75],
+                    [-104.99, 39.77],
+                    [-105.01, 39.77],
+                    [-105.01, 39.75]
+                ]]
+            }
+        };
+
+        // Add point to map
+        L.geoJSON(myPoint).addTo(map);
+
+        // Add line to map
+        L.geoJSON(myLine, {
+            style: {
+                color: "blue",
+                weight: 4
+            }
+        }).addTo(map);
+
+        // Add polygon to map
+        L.geoJSON(myPolygon, {
+            style: {
+                color: "maroon",
+                fillOpacity: 0.4
+            }
+        }).addTo(map);
+
+    </script>
+
+</body>
+</html>
